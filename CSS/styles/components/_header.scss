@@ -1,0 +1,126 @@
+@use "../abstracts" as *;
+
+header{
+    @include flex();
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    .row{
+        .part{
+            @include flex($j: start);
+            
+            &:nth-of-type(1){
+                @include respond(350){
+                    padding-top: 90px;
+                }
+                @include respond(450){
+                    padding-top: 175px;
+                }
+                @include respond(650){
+                    padding-top: 0;
+                }
+                h1{
+                    font-size: 60px;
+                    font-weight: 600;
+                    @include respond(350){
+                        font-size: 30px;
+                    }
+                    @include respond(650){
+                        font-size: 40px;
+                    }
+                    @include respond(850){
+                        font-size: 45px;
+                    }
+                    @include respond(1050){
+                        font-size: 55px;
+                    }
+                }
+                h6{
+                    font-size: 20px;
+                    font-weight: 400;
+                    color: $secondColor;
+                    span::after{
+                        background-color: $secondColor;
+                    }
+                }
+                .play{
+                    @include flex($j: start);
+                    .icon{
+                        position: relative;
+                        width: 45px;
+                        height: 45px;
+                        @include flex();
+                        cursor: pointer;
+                        &::before{
+                            @include creatEle($w: 0, $h: 0);
+                            background-color: $firstColor;
+                            border-radius: 50%;
+                            @include position($t: 50%, $l: 50%);
+                            transition-duration: .5s;
+                        }
+                        i{
+                            font-size: 16px;
+                            color: $firstColor;
+                            position: relative;
+                            z-index: 1;
+                            transition-duration: .5s;
+                        }
+                        &:hover{
+                            &::before{
+                                width: 100%;
+                                height: 100%;
+                                top: 0;
+                                left: 0;
+                            }
+                            i{
+                                color: #fff;
+                            }
+                        }
+                    }
+                    span{
+                        font-weight: 600;
+                    }
+                }
+            }
+            &:nth-of-type(2){
+                @include flex();
+                img{
+                    transform: scale(1.1);
+                    @include respond(350){
+                        transform: scale(.8);
+                    }
+                    @include respond(650){
+                        transform: scale(1);
+                    }
+                }
+            }
+        }
+    }
+    .arrow{
+        @include position($b: 20%, $l: 50%, $z: 1);
+        transform: translate(-50%);
+        width: 20px;
+        img{
+            @include position();
+            &:nth-of-type(1){
+                animation: arrowOne 2s linear infinite;
+            }
+            &:nth-of-type(2){
+                animation: arrowTwo 2s linear infinite;
+            }
+            &:nth-of-type(3){
+                animation: arrowThree 2s linear infinite;
+            }
+        }
+        @include respond(350){
+            display: none;
+        }
+        @include respond(650){
+            display: block;
+        }
+    }
+    >img{
+        transform: rotate(180deg);
+        @include position($l: 0, $b: 0);
+    }
+}

@@ -1,0 +1,120 @@
+@use "../abstracts" as *;
+
+nav.navbar{
+    @include position(fixed, $z: 2);
+    width: 100%;
+    transition-duration: .5s;
+    @include respond(350){
+        background-color: #ffffffc0;
+    }
+    @include respond(1050){
+        background-color: transparent;
+    }
+    &.scrolled{
+        background-color: #ffffffc0;
+        backdrop-filter: blur(10px);
+        .navbar-brand{
+            width: 8%;
+            @include respond(350){
+                width: 21%;
+            }
+            @include respond(450){
+                width: 16%;
+            }
+            @include respond(650){
+                width: 13%;
+            }
+            @include respond(850){
+                width: 10%;
+            }
+            @include respond(1050){
+                width: 8%;
+            }
+        }
+    }
+    .navbar-brand{
+        width: 12%;
+        transition-duration: .5s;
+        @include respond(350){
+            width: 25%;
+        }
+        @include respond(450){
+            width: 20%;
+        }
+        @include respond(650){
+            width: 18%;
+        }
+        @include respond(850){
+            width: 14%;
+        }
+        @include respond(1050){
+            width: 12%;
+        }
+    }
+    .navbar-toggler{
+        box-shadow: none;
+        border-color: $secondColor;
+        padding-block: 8px;
+        span{
+            display: block;
+            width: 20px;
+            height: 2px;
+            background-color: $secondColor;
+            &:nth-of-type(2){
+                margin-block: 5px;
+            }
+        }
+    }
+    .nav-item{
+        margin-inline: 10px;
+        @include respond(350){
+            width: fit-content;
+            margin: auto;
+        }
+        @include respond(1050){
+            width: initial;
+            margin-inline: 6px;
+        }
+        .nav-link{
+            font-weight: 500;
+            position: relative;
+            padding-inline: 0 !important;
+            color: $firstColor;
+            cursor: pointer;
+            &::after{
+                @include creatEle(0,2px);
+                color: transparent;
+                background-color: $secondColor;
+                margin-inline: 0;
+                margin-top: 8px;
+                border: 0;
+                @include position($l: 50%);
+                transition-duration: .5s;
+            }
+            &.active,
+            &:hover{
+                &::after{
+                    width: 100%;
+                    left: 0;
+                }
+            }
+        }
+    }
+}
+
+.top{
+    @include position($p: fixed, $t: 50%, $r: 0);
+    background-color: $firstColor;
+    color: #fff;
+    padding: 8px;
+    border-radius: 10px 0 0 10px;
+    cursor: pointer;
+    transform: translate(100%);
+    transition-duration: .5s;
+    &.scrolled{
+        transform: translate(70%);
+    }
+    &:hover{
+        transform: translate(0);
+    }
+}

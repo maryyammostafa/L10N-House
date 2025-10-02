@@ -1,0 +1,18 @@
+@use "../abstracts" as *;
+
+#Video{
+    background-image: url(../Images/video-bg.jpg);
+    .icon{
+        text-align: center;
+        i{
+            position: relative;
+            font-size: 70px;
+            color: #fff;
+            transition-duration: .5s;
+            cursor: pointer;
+            &:hover{
+                transform: scale(1.2);
+            }
+        }
+    }
+}

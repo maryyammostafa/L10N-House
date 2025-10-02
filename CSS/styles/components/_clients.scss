@@ -1,0 +1,32 @@
+@use "../abstracts" as *;
+
+.owl-carousel{
+    .owl-stage{
+        @include flex;
+        .owl-item{
+            img{
+                width: 90%;
+                margin: auto;
+            }
+        }
+    }
+    .owl-dots{
+        .owl-dot{
+            span{
+                background-color: $secondColor;
+                opacity: .5;
+            }
+            &.active{
+                span{
+                    background-color: $secondColor;
+                    opacity: 1;
+                }
+            }
+            &:hover{
+                span{
+                    background-color: $secondColor;
+                }
+            }
+        }
+    }
+}

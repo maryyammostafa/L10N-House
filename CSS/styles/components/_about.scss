@@ -1,0 +1,31 @@
+@use "../abstracts" as *;
+
+#About{
+    background-color: #fff;
+    .part{
+        @include flex;
+        .item{
+            @include respond(350){
+                width: 300px;
+                margin: auto;
+                text-align: center;
+            }
+            @include respond(650){
+                width: 450px;
+            }
+            @include respond(850){
+                width: initial;
+                margin: initial;
+                text-align: start;
+                p{
+                    font-size: 14px;
+                }
+            }
+            @include respond(1050){
+                p{
+                    font-size: 16px;
+                }
+            }
+        }
+    }
+}

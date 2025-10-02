@@ -1,0 +1,33 @@
+@use "../abstracts" as *;
+
+#Language{
+    .title{
+        h2{
+            @include respond(350){
+                font-size: 25px;
+            }
+        }
+    }
+    background-image: url(../Images/youth.jpg);
+    .buttons{
+        position: relative;
+        @include flex;
+        .box{
+            cursor: pointer;
+            .btn{
+                background-color: #fff;
+                color: $secondColor;
+                font-weight: 600;
+                padding: 10px 20px;
+                border-radius: 15px;
+                border-color: transparent;
+                transition: .5s;
+            }
+            &:hover{
+                .btn{
+                    transform: translateY(-5px);
+                }
+            }
+        }
+    }
+}
